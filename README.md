@@ -5,9 +5,7 @@ prioritisation system. It scans software projects and container references,
 generates a CycloneDX-based xBOM, enriches findings with threat intelligence,
 and presents the results in a local dashboard.
 
-The project is designed around the CERT-In Blueprint for Defending against
-AI-Assisted Exploitation v1.0, May 2026, and keeps future integration paths open
-for AI SOC, MISP, and Wazuh.
+
 
 ## What It Generates
 
@@ -33,7 +31,7 @@ Implemented phases:
 - Phase 3: local Ollama agent layer for classification, prioritisation, reports
 - Phase 4: scheduling, watcher, storage, attestation, alerting, observability
 - Phase 5: local web dashboard
-- Phase 6: credential-gated AI SOC, MISP, and Wazuh connectors
+
 
 The master delivery tracker is included as `xbom_project_tracker.xlsx`.
 
