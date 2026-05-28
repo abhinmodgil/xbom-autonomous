@@ -1,0 +1,8 @@
+{
+  "component_count": 3,
+  "purls": [
+    "pkg:pypi/flask@3.0.3",
+    "pkg:pypi/jinja2@3.1.4",
+    "pkg:pypi/werkzeug@3.0.3"
+  ]
+}

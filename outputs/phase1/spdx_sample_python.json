@@ -1,0 +1,204 @@
+{
+  "tool": "spdx-tools",
+  "target": "dir:/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-python",
+  "format": "spdx-json",
+  "command": [
+    "/Users/abhinavsharma/Documents/New project/xbom-autonomous/.venv/bin/pyspdxtools",
+    "--infile",
+    "/var/folders/18/hv2twqfx48x6sv_bq8xsq34h0000gn/T/xbom-spdx-xko2uz8j/bom.spdx.json"
+  ],
+  "producer_command": [
+    "/Users/abhinavsharma/Documents/New project/xbom-autonomous/tools/bin/syft",
+    "scan",
+    "dir:/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-python",
+    "-o",
+    "spdx-json",
+    "-q"
+  ],
+  "validation_stdout": "",
+  "validation_stderr": "",
+  "spdx": {
+    "spdxVersion": "SPDX-2.3",
+    "dataLicense": "CC0-1.0",
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "name": "/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-python",
+    "documentNamespace": "https://anchore.com/syft/dir/Users/abhinavsharma/Documents/New%20project/xbom-autonomous/targets/sample-python-575d4581-5f18-4ffe-808b-bc54b9c8cacb",
+    "creationInfo": {
+      "licenseListVersion": "3.28",
+      "creators": [
+        "Organization: Anchore, Inc",
+        "Tool: syft-1.44.0"
+      ],
+      "created": "2026-05-27T09:17:21Z"
+    },
+    "packages": [
+      {
+        "name": "click",
+        "SPDXID": "SPDXRef-Package-python-click-55488a3bcea166d7",
+        "versionInfo": "8.1.8",
+        "supplier": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "filesAnalyzed": false,
+        "sourceInfo": "acquired package info from installed python package manifest file: /requirements.txt",
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "copyrightText": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python-click:python-click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python-click:python_click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python_click:python-click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python_click:python_click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python:python-click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python:python_click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:click:python-click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:click:python_click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python-click:click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python_click:click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python:click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:click:click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceType": "purl",
+            "referenceLocator": "pkg:pypi/click@8.1.8"
+          }
+        ]
+      },
+      {
+        "name": "requests",
+        "SPDXID": "SPDXRef-Package-python-requests-7ae587b350fcb071",
+        "versionInfo": "2.32.3",
+        "supplier": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "filesAnalyzed": false,
+        "sourceInfo": "acquired package info from installed python package manifest file: /requirements.txt",
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "copyrightText": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:python:requests:2.32.3:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceType": "purl",
+            "referenceLocator": "pkg:pypi/requests@2.32.3"
+          }
+        ]
+      },
+      {
+        "name": "/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-python",
+        "SPDXID": "SPDXRef-DocumentRoot-Directory--Users-abhinavsharma-Documents-New-project-xbom-autonomous-targets-sample-python",
+        "supplier": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "copyrightText": "NOASSERTION",
+        "primaryPackagePurpose": "FILE"
+      }
+    ],
+    "files": [
+      {
+        "fileName": "requirements.txt",
+        "SPDXID": "SPDXRef-File-requirements.txt-26ca2b7dc025d550",
+        "fileTypes": [
+          "TEXT"
+        ],
+        "checksums": [
+          {
+            "algorithm": "SHA1",
+            "checksumValue": "01412d742b3e8989b495d736ec3f5378663f7439"
+          },
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "889bee69e6b7c8404d148cf57f429ca2b8c7aac2832dfb0ecfefa1dd8d08ae07"
+          }
+        ],
+        "licenseConcluded": "NOASSERTION",
+        "licenseInfoInFiles": [
+          "NOASSERTION"
+        ],
+        "copyrightText": "NOASSERTION"
+      }
+    ],
+    "relationships": [
+      {
+        "spdxElementId": "SPDXRef-Package-python-click-55488a3bcea166d7",
+        "relatedSpdxElement": "SPDXRef-File-requirements.txt-26ca2b7dc025d550",
+        "relationshipType": "OTHER",
+        "comment": "evident-by: indicates the package's existence is evident by the given file"
+      },
+      {
+        "spdxElementId": "SPDXRef-Package-python-requests-7ae587b350fcb071",
+        "relatedSpdxElement": "SPDXRef-File-requirements.txt-26ca2b7dc025d550",
+        "relationshipType": "OTHER",
+        "comment": "evident-by: indicates the package's existence is evident by the given file"
+      },
+      {
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory--Users-abhinavsharma-Documents-New-project-xbom-autonomous-targets-sample-python",
+        "relatedSpdxElement": "SPDXRef-Package-python-click-55488a3bcea166d7",
+        "relationshipType": "CONTAINS"
+      },
+      {
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory--Users-abhinavsharma-Documents-New-project-xbom-autonomous-targets-sample-python",
+        "relatedSpdxElement": "SPDXRef-Package-python-requests-7ae587b350fcb071",
+        "relationshipType": "CONTAINS"
+      },
+      {
+        "spdxElementId": "SPDXRef-DOCUMENT",
+        "relatedSpdxElement": "SPDXRef-DocumentRoot-Directory--Users-abhinavsharma-Documents-New-project-xbom-autonomous-targets-sample-python",
+        "relationshipType": "DESCRIBES"
+      }
+    ]
+  }
+}

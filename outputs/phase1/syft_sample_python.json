@@ -1,0 +1,159 @@
+{
+  "tool": "syft",
+  "target": "dir:/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-python",
+  "format": "cyclonedx-json",
+  "command": [
+    "/Users/abhinavsharma/Documents/New project/xbom-autonomous/tools/bin/syft",
+    "scan",
+    "dir:/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-python",
+    "-o",
+    "cyclonedx-json",
+    "-q"
+  ],
+  "bom": {
+    "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.6",
+    "serialNumber": "urn:uuid:f4f7906a-71b5-49f2-a387-60eb99286fb2",
+    "version": 1,
+    "metadata": {
+      "timestamp": "2026-05-27T14:47:08+05:30",
+      "tools": {
+        "components": [
+          {
+            "type": "application",
+            "author": "anchore",
+            "name": "syft",
+            "version": "1.44.0"
+          }
+        ]
+      },
+      "component": {
+        "bom-ref": "cfd77d6d87d88812",
+        "type": "file",
+        "name": "/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-python"
+      }
+    },
+    "components": [
+      {
+        "bom-ref": "pkg:pypi/click@8.1.8?package-id=55488a3bcea166d7",
+        "type": "library",
+        "name": "click",
+        "version": "8.1.8",
+        "cpe": "cpe:2.3:a:python-click:python-click:8.1.8:*:*:*:*:*:*:*",
+        "purl": "pkg:pypi/click@8.1.8",
+        "properties": [
+          {
+            "name": "syft:package:foundBy",
+            "value": "python-package-cataloger"
+          },
+          {
+            "name": "syft:package:language",
+            "value": "python"
+          },
+          {
+            "name": "syft:package:type",
+            "value": "python"
+          },
+          {
+            "name": "syft:package:metadataType",
+            "value": "python-pip-requirements-entry"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:python-click:python_click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:python_click:python-click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:python_click:python_click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:python:python-click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:python:python_click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:click:python-click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:click:python_click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:python-click:click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:python_click:click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:python:click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:click:click:8.1.8:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:location:0:path",
+            "value": "/requirements.txt"
+          }
+        ]
+      },
+      {
+        "bom-ref": "pkg:pypi/requests@2.32.3?package-id=7ae587b350fcb071",
+        "type": "library",
+        "name": "requests",
+        "version": "2.32.3",
+        "cpe": "cpe:2.3:a:python:requests:2.32.3:*:*:*:*:*:*:*",
+        "purl": "pkg:pypi/requests@2.32.3",
+        "properties": [
+          {
+            "name": "syft:package:foundBy",
+            "value": "python-package-cataloger"
+          },
+          {
+            "name": "syft:package:language",
+            "value": "python"
+          },
+          {
+            "name": "syft:package:type",
+            "value": "python"
+          },
+          {
+            "name": "syft:package:metadataType",
+            "value": "python-pip-requirements-entry"
+          },
+          {
+            "name": "syft:location:0:path",
+            "value": "/requirements.txt"
+          }
+        ]
+      },
+      {
+        "bom-ref": "26ca2b7dc025d550",
+        "type": "file",
+        "name": "/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-python/requirements.txt",
+        "hashes": [
+          {
+            "alg": "SHA-1",
+            "content": "01412d742b3e8989b495d736ec3f5378663f7439"
+          },
+          {
+            "alg": "SHA-256",
+            "content": "889bee69e6b7c8404d148cf57f429ca2b8c7aac2832dfb0ecfefa1dd8d08ae07"
+          }
+        ]
+      }
+    ]
+  }
+}

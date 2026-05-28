@@ -1,0 +1,12 @@
+.git/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+logs/
+outputs/
+targets/
+tools/bin/
+tools/downloads/
+tools/dependency-check/

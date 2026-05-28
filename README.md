@@ -1,0 +1,271 @@
+# Autonomous xBOM
+
+Autonomous xBOM is a local-first security inventory and vulnerability
+prioritisation system. It scans software projects and container references,
+generates a CycloneDX-based xBOM, enriches findings with threat intelligence,
+and presents the results in a local dashboard.
+
+The project is designed around the CERT-In Blueprint for Defending against
+AI-Assisted Exploitation v1.0, May 2026, and keeps future integration paths open
+for AI SOC, MISP, and Wazuh.
+
+## What It Generates
+
+The system produces a combined xBOM view:
+
+- SBOM: software packages, versions, PURLs, dependencies, and licenses
+- AIBOM: AI model, prompt, and local LLM context when available
+- CBOM: cryptography-related inventory when detectable
+- QBOM: quality and supply-chain risk context such as OpenSSF Scorecard
+- HBOM: host/runtime/container context where available
+
+The machine-readable output is CycloneDX JSON. The dashboard gives a human
+view with vulnerability, EPSS, KEV, CERT-In, NVD/OSV, npm audit, Scorecard, and
+patch recommendation columns.
+
+## Current Status
+
+Implemented phases:
+
+- Phase 0: environment, tracker, Dockerfile, scanner inventory
+- Phase 1: scanner wrappers and CLI
+- Phase 2: deterministic pipeline, merge, enrichment, validation
+- Phase 3: local Ollama agent layer for classification, prioritisation, reports
+- Phase 4: scheduling, watcher, storage, attestation, alerting, observability
+- Phase 5: local web dashboard
+- Phase 6: credential-gated AI SOC, MISP, and Wazuh connectors
+
+The master delivery tracker is included as `xbom_project_tracker.xlsx`.
+
+## Security Boundary
+
+This is a local-first tool.
+
+- Source code and generated BOMs stay on the machine.
+- LLM explanations use local Ollama only.
+- External calls are limited to authoritative vulnerability and intelligence
+  sources when explicitly enabled: OSV, NVD/NIST, CERT-In, FIRST EPSS, CISA KEV,
+  and OpenSSF Scorecard.
+- External calls are logged under `logs/`.
+- Do not expose the dashboard outside localhost unless `XBOM_API_KEY` is set.
+
+## Requirements
+
+Recommended:
+
+- Python 3.11
+- Git
+- Docker Desktop, optional but recommended
+- Node/npm, only needed for npm project scanning
+- Ollama, optional for local LLM explanations
+
+Scanner versions are pinned in the Dockerfile:
+
+- Syft 1.44.0
+- CycloneDX CLI 0.32.0
+- OWASP Dependency-Check 12.1.9
+- SPDX Tools 0.8.5
+
+Python dependencies are pinned in `requirements.txt`.
+
+## Quick Start
+
+Clone the private repository:
+
+```bash
+git clone <PRIVATE_REPO_URL>
+cd xbom-autonomous
+```
+
+Create the Python environment:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip==25.0.1
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-build-isolation
+```
+
+Create your local config:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` before scanning real projects:
+
+```bash
+XBOM_SCAN_ROOTS=/absolute/path/to/projects:/another/allowed/root
+XBOM_API_KEY=
+XBOM_OLLAMA_BASE_URL=http://127.0.0.1:11434
+XBOM_OLLAMA_MODEL=foundation-sec-8b-instruct:latest
+```
+
+`XBOM_SCAN_ROOTS` is important. The dashboard and API will only scan paths under
+the directories listed there.
+
+## Run The Dashboard
+
+Start the local dashboard:
+
+```bash
+uvicorn gui.app:app --host 127.0.0.1 --port 8765
+```
+
+Open:
+
+```text
+http://127.0.0.1:8765
+```
+
+From the dashboard you can:
+
+- run a scan against an allowed local path
+- open recent scans
+- view components and vulnerabilities
+- compare the xBOM with OSV, NVD, CERT-In, EPSS, KEV, npm audit, and Scorecard
+- click Explain for a per-vulnerability patch recommendation
+
+## Run A CLI Scan
+
+Offline scan using local scanners and local caches:
+
+```bash
+xbom pipeline \
+  --target /absolute/path/to/project \
+  --output outputs/my_project.cdx.json \
+  --offline
+```
+
+Online enrichment scan using OSV/NVD:
+
+```bash
+xbom pipeline \
+  --target /absolute/path/to/project \
+  --output outputs/my_project_enriched.cdx.json
+```
+
+Refresh CISA KEV cache:
+
+```bash
+xbom refresh-intel kev
+```
+
+Run a single scanner wrapper:
+
+```bash
+xbom scan --tool syft --target ./targets/sample-python --output outputs/syft_sample.json
+```
+
+Available tools:
+
+- `syft`
+- `cyclonedx`
+- `spdx`
+- `dependency-check`
+
+## Docker
+
+Build the reproducible sandbox:
+
+```bash
+docker build -t xbom-autonomous:latest .
+```
+
+Run with mounted local folders:
+
+```bash
+docker run --rm -it \
+  -v "$PWD/outputs:/workspace/outputs" \
+  -v "$PWD/logs:/workspace/logs" \
+  -v "/absolute/path/to/projects:/scan:ro" \
+  xbom-autonomous:latest
+```
+
+Inside the container:
+
+```bash
+xbom pipeline --target /scan/my-project --output outputs/my-project.cdx.json --offline
+```
+
+## Local LLM Setup
+
+The project expects Ollama on localhost:
+
+```bash
+ollama list
+```
+
+Recommended model:
+
+```text
+foundation-sec-8b-instruct:latest
+```
+
+The 8B model is used in small, per-finding chunks. The dashboard Explain button
+does deterministic patch guidance by default, and calls the local LLM only when
+the LLM checkbox is enabled.
+
+## Threat Intelligence Sources
+
+The xBOM table can correlate vulnerabilities against:
+
+- OSV.dev for package-native advisories
+- NVD/NIST for CVE and CVSS context
+- CERT-In 2026 vulnerability notes
+- FIRST EPSS for exploitation probability
+- CISA KEV for known exploited vulnerabilities
+- npm audit for npm lockfile-aware findings
+- OpenSSF Scorecard for repository supply-chain posture
+
+EPSS and KEV work only when a vulnerability has a CVE ID. GHSA-only or GO-only
+advisories without CVE aliases will intentionally show blank EPSS/KEV fields.
+
+## Tests
+
+Run the full suite:
+
+```bash
+python -m pytest tests
+```
+
+Current expected result:
+
+```text
+71 passed
+```
+
+## Repository Hygiene
+
+These are intentionally not committed:
+
+- `.env`
+- generated outputs
+- logs
+- scanner downloads and caches
+- virtual environments
+- local runtime databases
+
+Use `.env.example` as the template for new machines.
+
+## Sharing With Friends
+
+For each friend:
+
+1. Add them as a collaborator to the private GitHub repository.
+2. Ask them to clone the repo.
+3. Ask them to create `.env` from `.env.example`.
+4. Ask them to set `XBOM_SCAN_ROOTS` to the folders they want to scan.
+5. Ask them to run `python -m pytest tests`.
+6. Ask them to start the dashboard on `127.0.0.1:8765`.
+
+They do not need to upload their source code anywhere. Their scans run locally on
+their own machine.
+
+## Important Notes
+
+This tool helps with security inventory and prioritisation, but it does not
+replace human review. Always verify high-impact patch recommendations against
+the original advisory, package release notes, and your application tests before
+deploying to production.

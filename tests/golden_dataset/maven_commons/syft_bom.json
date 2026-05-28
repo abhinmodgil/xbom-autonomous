@@ -1,0 +1,8 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "components": [
+    {"type": "library", "group": "org.apache.commons", "name": "commons-lang3", "version": "3.14.0", "purl": "pkg:maven/org.apache.commons/commons-lang3@3.14.0"},
+    {"type": "library", "group": "junit", "name": "junit", "version": "4.13.2", "purl": "pkg:maven/junit/junit@4.13.2"}
+  ]
+}

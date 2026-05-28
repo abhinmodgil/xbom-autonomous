@@ -1,0 +1,209 @@
+{
+  "tool": "spdx-tools",
+  "target": "dir:/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-java-maven",
+  "format": "spdx-json",
+  "command": [
+    "/Users/abhinavsharma/Documents/New project/xbom-autonomous/.venv/bin/pyspdxtools",
+    "--infile",
+    "/var/folders/18/hv2twqfx48x6sv_bq8xsq34h0000gn/T/xbom-spdx-uv18cmxl/bom.spdx.json"
+  ],
+  "producer_command": [
+    "/Users/abhinavsharma/Documents/New project/xbom-autonomous/tools/bin/syft",
+    "scan",
+    "dir:/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-java-maven",
+    "-o",
+    "spdx-json",
+    "-q"
+  ],
+  "validation_stdout": "",
+  "validation_stderr": "",
+  "spdx": {
+    "spdxVersion": "SPDX-2.3",
+    "dataLicense": "CC0-1.0",
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "name": "/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-java-maven",
+    "documentNamespace": "https://anchore.com/syft/dir/Users/abhinavsharma/Documents/New%20project/xbom-autonomous/targets/sample-java-maven-3bcb41c2-bf7b-4c97-a209-69a90ed032bc",
+    "creationInfo": {
+      "licenseListVersion": "3.28",
+      "creators": [
+        "Organization: Anchore, Inc",
+        "Tool: syft-1.44.0"
+      ],
+      "created": "2026-05-27T10:21:27Z"
+    },
+    "packages": [
+      {
+        "name": "commons-lang3",
+        "SPDXID": "SPDXRef-Package-java-archive-commons-lang3-1be37b6e9213fcbf",
+        "versionInfo": "3.14.0",
+        "supplier": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "filesAnalyzed": false,
+        "sourceInfo": "acquired package info from installed java archive: /pom.xml",
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "copyrightText": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:apache:commons-lang3:3.14.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:apache:commons_lang3:3.14.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:apache:commons:3.14.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceType": "purl",
+            "referenceLocator": "pkg:maven/org.apache.commons/commons-lang3@3.14.0"
+          }
+        ]
+      },
+      {
+        "name": "sample-java-target",
+        "SPDXID": "SPDXRef-Package-java-archive-sample-java-target-cca0fd3bf5a8d12d",
+        "versionInfo": "0.1.0",
+        "supplier": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "filesAnalyzed": false,
+        "sourceInfo": "acquired package info from installed java archive: /pom.xml",
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "copyrightText": "NOASSERTION",
+        "externalRefs": [
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample-java-target:sample-java-target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample-java-target:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample_java_target:sample-java-target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample_java_target:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample-java:sample-java-target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample-java:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample_java:sample-java-target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample_java:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample:sample-java-target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "SECURITY",
+            "referenceType": "cpe23Type",
+            "referenceLocator": "cpe:2.3:a:sample:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "referenceCategory": "PACKAGE-MANAGER",
+            "referenceType": "purl",
+            "referenceLocator": "pkg:maven/local.xbom/sample-java-target@0.1.0"
+          }
+        ]
+      },
+      {
+        "name": "/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-java-maven",
+        "SPDXID": "SPDXRef-DocumentRoot-Directory--Users-abhinavsharma-Documents-New-project-xbom-autonomous-targets-sample-java-maven",
+        "supplier": "NOASSERTION",
+        "downloadLocation": "NOASSERTION",
+        "filesAnalyzed": false,
+        "licenseConcluded": "NOASSERTION",
+        "licenseDeclared": "NOASSERTION",
+        "copyrightText": "NOASSERTION",
+        "primaryPackagePurpose": "FILE"
+      }
+    ],
+    "files": [
+      {
+        "fileName": "pom.xml",
+        "SPDXID": "SPDXRef-File-pom.xml-0328106cb52bb1b0",
+        "fileTypes": [
+          "TEXT"
+        ],
+        "checksums": [
+          {
+            "algorithm": "SHA1",
+            "checksumValue": "20a1fe2bd7530b0d66e138776ab446b69cb320b7"
+          },
+          {
+            "algorithm": "SHA256",
+            "checksumValue": "ca5eafac6b69b3f0f5a0f03d974eee5623b1794298741f76afc79a8751e68628"
+          }
+        ],
+        "licenseConcluded": "NOASSERTION",
+        "licenseInfoInFiles": [
+          "NOASSERTION"
+        ],
+        "copyrightText": "NOASSERTION"
+      }
+    ],
+    "relationships": [
+      {
+        "spdxElementId": "SPDXRef-Package-java-archive-commons-lang3-1be37b6e9213fcbf",
+        "relatedSpdxElement": "SPDXRef-Package-java-archive-sample-java-target-cca0fd3bf5a8d12d",
+        "relationshipType": "DEPENDENCY_OF"
+      },
+      {
+        "spdxElementId": "SPDXRef-Package-java-archive-commons-lang3-1be37b6e9213fcbf",
+        "relatedSpdxElement": "SPDXRef-File-pom.xml-0328106cb52bb1b0",
+        "relationshipType": "OTHER",
+        "comment": "evident-by: indicates the package's existence is evident by the given file"
+      },
+      {
+        "spdxElementId": "SPDXRef-Package-java-archive-sample-java-target-cca0fd3bf5a8d12d",
+        "relatedSpdxElement": "SPDXRef-File-pom.xml-0328106cb52bb1b0",
+        "relationshipType": "OTHER",
+        "comment": "evident-by: indicates the package's existence is evident by the given file"
+      },
+      {
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory--Users-abhinavsharma-Documents-New-project-xbom-autonomous-targets-sample-java-maven",
+        "relatedSpdxElement": "SPDXRef-Package-java-archive-commons-lang3-1be37b6e9213fcbf",
+        "relationshipType": "CONTAINS"
+      },
+      {
+        "spdxElementId": "SPDXRef-DocumentRoot-Directory--Users-abhinavsharma-Documents-New-project-xbom-autonomous-targets-sample-java-maven",
+        "relatedSpdxElement": "SPDXRef-Package-java-archive-sample-java-target-cca0fd3bf5a8d12d",
+        "relationshipType": "CONTAINS"
+      },
+      {
+        "spdxElementId": "SPDXRef-DOCUMENT",
+        "relatedSpdxElement": "SPDXRef-DocumentRoot-Directory--Users-abhinavsharma-Documents-New-project-xbom-autonomous-targets-sample-java-maven",
+        "relationshipType": "DESCRIBES"
+      }
+    ]
+  }
+}

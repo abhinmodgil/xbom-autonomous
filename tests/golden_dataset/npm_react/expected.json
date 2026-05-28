@@ -1,0 +1,8 @@
+{
+  "component_count": 3,
+  "purls": [
+    "pkg:npm/react-dom@18.3.1",
+    "pkg:npm/react@18.3.1",
+    "pkg:npm/scheduler@0.23.2"
+  ]
+}

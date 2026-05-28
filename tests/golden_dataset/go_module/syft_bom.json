@@ -1,0 +1,8 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "components": [
+    {"type": "library", "name": "github.com/google/uuid", "version": "1.6.0", "purl": "pkg:golang/github.com/google/uuid@1.6.0"},
+    {"type": "library", "name": "golang.org/x/sys", "version": "0.22.0", "purl": "pkg:golang/golang.org/x/sys@0.22.0"}
+  ]
+}

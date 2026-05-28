@@ -1,0 +1,9 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "components": [
+    {"type": "library", "name": "Flask", "version": "3.0.3", "purl": "pkg:pypi/flask@3.0.3"},
+    {"type": "library", "name": "Werkzeug", "version": "3.0.3", "purl": "pkg:pypi/werkzeug@3.0.3"},
+    {"type": "library", "name": "Jinja2", "version": "3.1.4", "purl": "pkg:pypi/jinja2@3.1.4"}
+  ]
+}

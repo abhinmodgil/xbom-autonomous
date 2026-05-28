@@ -1,0 +1,7 @@
+{
+  "component_count": 2,
+  "purls": [
+    "pkg:maven/junit/junit@4.13.2",
+    "pkg:maven/org.apache.commons/commons-lang3@3.14.0"
+  ]
+}

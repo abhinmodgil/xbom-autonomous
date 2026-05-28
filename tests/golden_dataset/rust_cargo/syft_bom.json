@@ -1,0 +1,8 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "components": [
+    {"type": "library", "name": "serde", "version": "1.0.203", "purl": "pkg:cargo/serde@1.0.203"},
+    {"type": "library", "name": "serde_json", "version": "1.0.117", "purl": "pkg:cargo/serde_json@1.0.117"}
+  ]
+}

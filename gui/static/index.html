@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autonomous xBOM</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260528g" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark"></span>
+        <div>
+          <strong>Autonomous xBOM</strong>
+          <small>Local security inventory</small>
+        </div>
+      </div>
+      <nav>
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="scan">Scan</button>
+        <button data-view="viewer">xBOM Viewer</button>
+        <button data-view="queue">Prioritisation</button>
+        <button data-view="reports">Reports</button>
+        <button data-view="settings">Settings</button>
+      </nav>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <h1>Dashboard</h1>
+          <p id="statusText">Loading local status...</p>
+        </div>
+        <button id="refreshBtn" title="Refresh">Refresh</button>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="stats">
+          <article><span id="scanCount">0</span><small>Recorded scans</small></article>
+          <article><span id="componentCount">0</span><small>Loaded components</small></article>
+          <article><span id="vulnCount">0</span><small>Loaded vulnerabilities</small></article>
+        </div>
+        <div class="panel">
+          <h2>Recent Scans</h2>
+          <div id="scanList" class="list"></div>
+        </div>
+        <div class="panel">
+          <h2>xBOM Threat Match</h2>
+          <div class="intel-actions">
+            <label><input type="checkbox" id="liveImpactInput" /> Refresh OSV/NVD</label>
+            <label><input type="checkbox" id="liveImpactCertInInput" /> Refresh CERT-In</label>
+            <label><input type="checkbox" id="scorecardInput" /> OpenSSF Scorecard</label>
+            <label><input type="checkbox" id="epssOnlineInput" /> Fetch live EPSS</label>
+            <label><input type="checkbox" id="kevOnlineInput" /> Refresh KEV</label>
+            <label><input type="checkbox" id="llmExplainInput" /> Use LLM for Explain</label>
+            <button id="impactBtn" title="Compare loaded xBOM with threat intelligence">Compare</button>
+            <button id="kevRefreshBtn" title="Download latest CISA KEV catalog">↓ KEV Catalog</button>
+          </div>
+          <div id="kevRefreshStatus" class="error-text"></div>
+          <div class="impact-stats">
+            <article><span id="affectedComponentCount">0</span><small>Affected components</small></article>
+            <article><span id="impactFindingCount">0</span><small>Matched findings</small></article>
+            <article><span id="certInMatchCount">0</span><small>CERT-In matches</small></article>
+            <article><span id="kevMatchCount">0</span><small>KEV matches</small></article>
+          </div>
+          <div id="impactList" class="list muted">Open or run a scan to compare its xBOM with OSV, NVD, and CERT-In intelligence.</div>
+          <div id="patchAdvicePanel" class="advice-panel">
+            <h2>Patch Recommendation</h2>
+            <pre id="patchAdviceBox">Select a vulnerability to generate local LLM guidance.</pre>
+          </div>
+        </div>
+        <div class="intel-grid">
+          <div class="panel">
+            <h2>NVD Latest CVEs</h2>
+            <div class="intel-actions">
+              <label><input type="checkbox" id="onlineNvdInput" /> Fetch live NVD</label>
+              <button id="nvdBtn" title="Refresh NVD vulnerabilities">Refresh NVD</button>
+            </div>
+            <div id="nvdList" class="list"></div>
+          </div>
+          <div class="panel">
+            <h2>CERT-In 2026 Vulnerability Notes</h2>
+            <div class="intel-actions">
+              <label><input type="checkbox" id="onlineCertInInput" /> Fetch live CERT-In</label>
+              <button id="certInBtn" title="Refresh CERT-In vulnerability notes">Refresh CERT-In</button>
+            </div>
+            <div id="certInList" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scan" class="view">
+        <div class="panel">
+          <h2>Trigger Scan</h2>
+          <form id="scanForm">
+            <label>Choose a known target</label>
+            <div id="targetPresets" class="preset-grid"></div>
+            <label>Or paste a local folder / manifest / container reference file</label>
+            <input id="targetInput" placeholder="/Users/.../project" required />
+            <p class="hint">Browsers do not expose full folder paths from a picker. For now, paste the local path or use a preset; the scan still runs locally on this Mac.</p>
+            <div class="toggles">
+              <label><input type="checkbox" id="offlineInput" checked /> Offline mode</label>
+              <label><input type="checkbox" id="depcheckInput" /> Dependency-Check</label>
+            </div>
+            <div class="explain-grid">
+              <div><strong>Offline mode</strong><small>No OSV/NVD internet enrichment. Uses local scanners and local caches only.</small></div>
+              <div><strong>Dependency-Check</strong><small>Runs OWASP Dependency-Check using the local NVD cache. Slower, but adds vulnerability findings when cache data is available.</small></div>
+            </div>
+            <button type="submit">Run Scan</button>
+          </form>
+          <pre id="scanResult"></pre>
+        </div>
+      </section>
+
+      <section id="viewer" class="view">
+        <div class="panel">
+          <h2>xBOM Viewer</h2>
+          <input id="filterInput" placeholder="Search components..." />
+          <div id="componentList" class="component-list"></div>
+        </div>
+      </section>
+
+      <section id="queue" class="view">
+        <div class="panel">
+          <h2>Prioritisation Queue</h2>
+          <div id="vulnerabilityList" class="list muted">Load a scan to view vulnerabilities.</div>
+        </div>
+      </section>
+
+      <section id="reports" class="view">
+        <div class="panel">
+          <h2>Reports</h2>
+          <pre id="reportBox">No report loaded yet.</pre>
+        </div>
+      </section>
+
+      <section id="settings" class="view">
+        <div class="panel settings">
+          <h2>Settings</h2>
+          <dl>
+            <dt>Inference</dt><dd>Local Ollama only</dd>
+            <dt>Primary model</dt><dd>foundation-sec-8b-instruct:latest</dd>
+            <dt>External enrichment</dt><dd>OSV/NVD only when offline mode is disabled</dd>
+            <dt>Integrations</dt><dd>AI SOC, MISP, Wazuh credential-gated</dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js?v=20260528l"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "advisories": [
+    {
+      "cert_in_id": "CIVN-2026-0001",
+      "title": "Sample CERT-In Advisory for requests",
+      "severity": "HIGH",
+      "cves": ["CVE-2023-35154"],
+      "source_url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIVN-2026-0001&pageid=PUBVLNOTES01",
+      "published": "May 27, 2026"
+    }
+  ]
+}

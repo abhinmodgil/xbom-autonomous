@@ -1,0 +1,16 @@
+services:
+  xbom:
+    build:
+      context: .
+      args:
+        SYFT_VERSION: "1.44.0"
+        CYCLONEDX_CLI_VERSION: "0.32.0"
+        DEPENDENCY_CHECK_VERSION: "12.1.9"
+    image: xbom-autonomous:phase0
+    env_file:
+      - .env.example
+    volumes:
+      - ./targets:/workspace/targets
+      - ./outputs:/workspace/outputs
+      - ./logs:/workspace/logs
+    command: ["bash"]

@@ -1,0 +1,7 @@
+{
+  "component_count": 2,
+  "purls": [
+    "pkg:cargo/serde@1.0.203",
+    "pkg:cargo/serde_json@1.0.117"
+  ]
+}

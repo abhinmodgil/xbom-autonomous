@@ -1,0 +1,176 @@
+{
+  "tool": "syft",
+  "target": "dir:/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-java-maven",
+  "format": "cyclonedx-json",
+  "command": [
+    "/Users/abhinavsharma/Documents/New project/xbom-autonomous/tools/bin/syft",
+    "scan",
+    "dir:/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-java-maven",
+    "-o",
+    "cyclonedx-json",
+    "-q"
+  ],
+  "bom": {
+    "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.6",
+    "serialNumber": "urn:uuid:e2e7c9bc-375a-448b-8456-c218bcdbab6e",
+    "version": 1,
+    "metadata": {
+      "timestamp": "2026-05-27T15:51:27+05:30",
+      "tools": {
+        "components": [
+          {
+            "type": "application",
+            "author": "anchore",
+            "name": "syft",
+            "version": "1.44.0"
+          }
+        ]
+      },
+      "component": {
+        "bom-ref": "b1522c657e964cfe",
+        "type": "file",
+        "name": "/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-java-maven"
+      }
+    },
+    "components": [
+      {
+        "bom-ref": "pkg:maven/org.apache.commons/commons-lang3@3.14.0?package-id=1be37b6e9213fcbf",
+        "type": "library",
+        "group": "org.apache.commons",
+        "name": "commons-lang3",
+        "version": "3.14.0",
+        "cpe": "cpe:2.3:a:apache:commons-lang3:3.14.0:*:*:*:*:*:*:*",
+        "purl": "pkg:maven/org.apache.commons/commons-lang3@3.14.0",
+        "properties": [
+          {
+            "name": "syft:package:foundBy",
+            "value": "java-pom-cataloger"
+          },
+          {
+            "name": "syft:package:language",
+            "value": "java"
+          },
+          {
+            "name": "syft:package:type",
+            "value": "java-archive"
+          },
+          {
+            "name": "syft:package:metadataType",
+            "value": "java-archive"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:apache:commons_lang3:3.14.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:apache:commons:3.14.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:location:0:path",
+            "value": "/pom.xml"
+          },
+          {
+            "name": "syft:metadata:-:artifactID",
+            "value": "commons-lang3"
+          },
+          {
+            "name": "syft:metadata:-:groupID",
+            "value": "org.apache.commons"
+          }
+        ]
+      },
+      {
+        "bom-ref": "pkg:maven/local.xbom/sample-java-target@0.1.0?package-id=cca0fd3bf5a8d12d",
+        "type": "library",
+        "name": "sample-java-target",
+        "version": "0.1.0",
+        "cpe": "cpe:2.3:a:sample-java-target:sample-java-target:0.1.0:*:*:*:*:*:*:*",
+        "purl": "pkg:maven/local.xbom/sample-java-target@0.1.0",
+        "properties": [
+          {
+            "name": "syft:package:foundBy",
+            "value": "java-pom-cataloger"
+          },
+          {
+            "name": "syft:package:language",
+            "value": "java"
+          },
+          {
+            "name": "syft:package:type",
+            "value": "java-archive"
+          },
+          {
+            "name": "syft:package:metadataType",
+            "value": "java-archive"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:sample-java-target:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:sample_java_target:sample-java-target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:sample_java_target:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:sample-java:sample-java-target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:sample-java:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:sample_java:sample-java-target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:sample_java:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:sample:sample-java-target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:cpe23",
+            "value": "cpe:2.3:a:sample:sample_java_target:0.1.0:*:*:*:*:*:*:*"
+          },
+          {
+            "name": "syft:location:0:path",
+            "value": "/pom.xml"
+          }
+        ]
+      },
+      {
+        "bom-ref": "0328106cb52bb1b0",
+        "type": "file",
+        "name": "/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-java-maven/pom.xml",
+        "hashes": [
+          {
+            "alg": "SHA-1",
+            "content": "20a1fe2bd7530b0d66e138776ab446b69cb320b7"
+          },
+          {
+            "alg": "SHA-256",
+            "content": "ca5eafac6b69b3f0f5a0f03d974eee5623b1794298741f76afc79a8751e68628"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "ref": "pkg:maven/local.xbom/sample-java-target@0.1.0?package-id=cca0fd3bf5a8d12d",
+        "dependsOn": [
+          "pkg:maven/org.apache.commons/commons-lang3@3.14.0?package-id=1be37b6e9213fcbf"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "component_count": 2,
+  "purls": [
+    "pkg:golang/github.com/google/uuid@1.6.0",
+    "pkg:golang/golang.org/x/sys@0.22.0"
+  ]
+}

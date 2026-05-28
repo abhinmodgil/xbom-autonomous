@@ -1,0 +1,9 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "components": [
+    {"type": "library", "name": "react", "version": "18.3.1", "purl": "pkg:npm/react@18.3.1"},
+    {"type": "library", "name": "react-dom", "version": "18.3.1", "purl": "pkg:npm/react-dom@18.3.1"},
+    {"type": "library", "name": "scheduler", "version": "0.23.2", "purl": "pkg:npm/scheduler@0.23.2"}
+  ]
+}
