@@ -249,19 +249,21 @@ These are intentionally not committed:
 
 Use `.env.example` as the template for new machines.
 
-## Sharing With Friends
+## Start Using The System
 
-For each friend:
+For a new machine or user:
 
-1. Add them as a collaborator to the private GitHub repository.
-2. Ask them to clone the repo.
-3. Ask them to create `.env` from `.env.example`.
-4. Ask them to set `XBOM_SCAN_ROOTS` to the folders they want to scan.
-5. Ask them to run `python -m pytest tests`.
-6. Ask them to start the dashboard on `127.0.0.1:8765`.
+1. Clone the repository.
+2. Create and activate the Python virtual environment.
+3. Install the pinned dependencies and editable CLI package.
+4. Copy `.env.example` to `.env`.
+5. Set `XBOM_SCAN_ROOTS` to the local folders that are allowed to be scanned.
+6. Run `python -m pytest tests` to verify the installation.
+7. Start the dashboard on `127.0.0.1:8765`.
+8. Run a scan from the dashboard or CLI and review the xBOM Threat Match table.
 
-They do not need to upload their source code anywhere. Their scans run locally on
-their own machine.
+The system runs locally. Source code, generated BOMs, and LLM analysis remain on
+the user's machine unless external enrichment is explicitly enabled.
 
 ## Important Notes
 
