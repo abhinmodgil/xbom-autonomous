@@ -5,8 +5,6 @@ prioritisation system. It scans software projects and container references,
 generates a CycloneDX-based xBOM, enriches findings with threat intelligence,
 and presents the results in a local dashboard.
 
-
-
 ## What It Generates
 
 The system produces a combined xBOM view:
@@ -31,7 +29,6 @@ Implemented phases:
 - Phase 3: local Ollama agent layer for classification, prioritisation, reports
 - Phase 4: scheduling, watcher, storage, attestation, alerting, observability
 - Phase 5: local web dashboard
-
 
 The master delivery tracker is included as `xbom_project_tracker.xlsx`.
 
@@ -102,6 +99,38 @@ XBOM_OLLAMA_MODEL=foundation-sec-8b-instruct:latest
 
 `XBOM_SCAN_ROOTS` is important. The dashboard and API will only scan paths under
 the directories listed there.
+
+### Dashboard API Key
+
+`XBOM_API_KEY` is a local API guard for this xBOM dashboard. It is not an
+OpenAI, GitHub, Ollama, NVD, or CERT-In key.
+
+Leave it blank when running only on your own machine at `127.0.0.1`:
+
+```bash
+XBOM_API_KEY=
+```
+
+Set it when the dashboard is reachable by anyone else on the network, or when
+you want protected API actions to require a shared secret. Protected actions
+include starting scans, refreshing the CISA KEV catalog, and requesting patch
+explanations.
+
+Generate a strong value:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Then add it to `.env`:
+
+```bash
+XBOM_API_KEY=<paste-generated-value-here>
+```
+
+When this value is set, API clients must send it in the `X-API-Key` header.
+For simple local dashboard testing, keep it blank until API-key entry is wired
+into the browser UI.
 
 ## Run The Dashboard
 
