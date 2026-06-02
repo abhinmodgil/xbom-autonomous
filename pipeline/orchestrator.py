@@ -12,6 +12,7 @@ from pipeline.enrichment import enrich_bom
 from pipeline.ecosystem import detect_ecosystems
 from pipeline.merge import merge_cyclonedx_boms
 from pipeline.observability import JsonLogger, new_trace_id
+from pipeline.report_export import export_scan_report
 from pipeline.retry import with_retries
 from pipeline.storage import VersionedStorage
 from pipeline.validation import validate_cyclonedx_bom
@@ -150,5 +151,12 @@ def run_pipeline(
                 component_count=len(bom.get("components", []) or []),
                 vulnerability_count=vulnerability_count,
             )
+            report_result = export_scan_report(
+                bom,
+                target_path=target_path,
+                output_path=path,
+                trace_id=active_trace_id,
+            )
+            logger.log("scan.reported", active_trace_id, **report_result.to_dict())
 
     return bom

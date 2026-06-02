@@ -93,6 +93,10 @@ Edit `.env` before scanning real projects:
 ```bash
 XBOM_SCAN_ROOTS=/absolute/path/to/projects:/another/allowed/root
 XBOM_API_KEY=
+XBOM_REPORTS_DIR=reports
+XBOM_REPORT_AUTO_PUSH=0
+XBOM_REPORT_GIT_REMOTE=origin
+XBOM_REPORT_GIT_BRANCH=main
 XBOM_OLLAMA_BASE_URL=http://127.0.0.1:11434
 XBOM_OLLAMA_MODEL=foundation-sec-8b-instruct:latest
 ```
@@ -131,6 +135,37 @@ XBOM_API_KEY=<paste-generated-value-here>
 When this value is set, API clients must send it in the `X-API-Key` header.
 For simple local dashboard testing, keep it blank until API-key entry is wired
 into the browser UI.
+
+### Scan Reports And GitHub Push
+
+Every operational pipeline scan writes a separate report under `reports/`.
+Reports are saved as:
+
+- Markdown: human-readable scan summary
+- JSON: machine-readable scan summary
+
+The report contains the target label, trace ID, component count, vulnerability
+count, severity counts, source counts, top components, and top vulnerabilities.
+The raw full xBOM remains under `outputs/`, which is ignored by Git.
+
+Automatic GitHub push is off by default:
+
+```bash
+XBOM_REPORT_AUTO_PUSH=0
+```
+
+To automatically commit and push generated reports after each scan, set:
+
+```bash
+XBOM_REPORT_AUTO_PUSH=1
+XBOM_REPORT_GIT_REMOTE=origin
+XBOM_REPORT_GIT_BRANCH=main
+```
+
+When enabled, the system runs a Git commit containing only the newly generated
+files under `reports/`, then pushes them to the configured remote and branch.
+Use this only for a private repository or another repository where sharing
+dependency and vulnerability summaries is acceptable.
 
 ## Run The Dashboard
 

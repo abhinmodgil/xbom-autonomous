@@ -9,6 +9,7 @@ from pipeline.alerting import build_siem_alert, write_alert
 from pipeline.attestation import create_in_toto_attestation
 from pipeline.observability import JsonLogger, new_trace_id
 from pipeline.orchestrator import run_pipeline
+from pipeline.report_export import export_scan_report
 from pipeline.retry import with_retries
 from pipeline.scheduler import run_interval
 from pipeline.storage import VersionedStorage
@@ -89,6 +90,12 @@ def test_pipeline_operational_side_effects(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr("pipeline.orchestrator.VersionedStorage", lambda: VersionedStorage(tmp_path / "storage.sqlite"))
     monkeypatch.setattr("pipeline.orchestrator.JsonLogger", lambda: JsonLogger(tmp_path / "events.jsonl"))
     monkeypatch.setattr("pipeline.orchestrator.write_alert", lambda alert: write_alert(alert, tmp_path / "alerts.jsonl"))
+    report_calls = []
+    monkeypatch.setattr(
+        "pipeline.orchestrator.export_scan_report",
+        lambda *args, **kwargs: report_calls.append((args, kwargs))
+        or type("Report", (), {"to_dict": lambda self: {"markdown_path": "report.md", "summary_path": "summary.json", "pushed": False, "push_status": "test"}})(),
+    )
 
     bom = run_pipeline(
         "target",
@@ -112,3 +119,42 @@ def test_pipeline_operational_side_effects(tmp_path, monkeypatch) -> None:
     assert (tmp_path / "storage.sqlite").exists()
     assert (tmp_path / "events.jsonl").exists()
     assert (tmp_path / "alerts.jsonl").exists()
+    assert report_calls
+
+
+def test_scan_report_export_writes_markdown_and_summary(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("XBOM_REPORT_AUTO_PUSH", "0")
+    output = tmp_path / "bom.json"
+    output.write_text("{}", encoding="utf-8")
+    bom = {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.6",
+        "components": [
+            {"type": "library", "name": "demo", "version": "1.0.0", "purl": "pkg:npm/demo@1.0.0"}
+        ],
+        "vulnerabilities": [
+            {
+                "id": "CVE-2026-0001",
+                "source": {"name": "OSV"},
+                "ratings": [{"severity": "high"}],
+                "affects": [{"ref": "pkg:npm/demo@1.0.0"}],
+            }
+        ],
+    }
+
+    result = export_scan_report(
+        bom,
+        target_path="/tmp/demo-project",
+        output_path=output,
+        trace_id="trace-12345678",
+        reports_dir=tmp_path / "reports",
+    )
+
+    assert result.markdown_path.exists()
+    assert result.summary_path.exists()
+    summary = json.loads(result.summary_path.read_text(encoding="utf-8"))
+    assert summary["target"] == "demo-project"
+    assert summary["component_count"] == 1
+    assert summary["vulnerability_count"] == 1
+    assert summary["severity_counts"]["high"] == 1
+    assert result.pushed is False

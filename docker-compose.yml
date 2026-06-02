@@ -12,5 +12,6 @@ services:
     volumes:
       - ./targets:/workspace/targets
       - ./outputs:/workspace/outputs
+      - ./reports:/workspace/reports
       - ./logs:/workspace/logs
     command: ["bash"]

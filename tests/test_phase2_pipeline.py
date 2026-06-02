@@ -181,6 +181,7 @@ def test_orchestrator_writes_canonical_bom(tmp_path) -> None:
         output,
         enrich=False,
         validate=False,
+        operational=False,
         generated_at=FIXED_TIME,
         syft_scan=lambda target: {"bom": source_bom},
     )
