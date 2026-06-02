@@ -22,6 +22,9 @@ Date: 2026-06-02
 - Compile check passed for pipeline, tests, CLI, and GUI modules.
 - Removed the first auto-push smoke report after it exposed a path-like file
   component name; future reports use sanitized component names.
+- Re-ran a clean smoke scan after sanitization. The generated report was
+  auto-pushed successfully and no absolute local paths were present in
+  `reports/sample-python/`.
 
 ## Notes
 
