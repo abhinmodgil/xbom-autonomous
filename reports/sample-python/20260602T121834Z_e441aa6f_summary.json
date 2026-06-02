@@ -1,0 +1,30 @@
+{
+  "bom_format": "CycloneDX",
+  "component_count": 3,
+  "generated_at": "2026-06-02T12:18:34Z",
+  "severity_counts": {},
+  "source_counts": {},
+  "spec_version": "1.6",
+  "target": "sample-python",
+  "top_components": [
+    {
+      "name": "/Users/abhinavsharma/Documents/New project/xbom-autonomous/targets/sample-python/requirements.txt",
+      "purl": "",
+      "version": ""
+    },
+    {
+      "name": "click",
+      "purl": "pkg:pypi/click@8.1.8",
+      "version": "8.1.8"
+    },
+    {
+      "name": "requests",
+      "purl": "pkg:pypi/requests@2.32.3",
+      "version": "2.32.3"
+    }
+  ],
+  "top_vulnerabilities": [],
+  "trace_id": "e441aa6f-2d6c-4cd3-8d39-c25b27431368",
+  "vulnerability_count": 0,
+  "xbom_output": "report_autopush_sample_20260602.cdx.json"
+}
