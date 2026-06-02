@@ -12,12 +12,16 @@ Date: 2026-06-02
   - `XBOM_REPORT_GIT_BRANCH=main`
 - Updated README and `.env.example` with report and auto-push instructions.
 - Added `reports/.gitkeep` so the report folder exists in fresh clones.
+- Sanitised path-like component names in reports so local absolute paths are
+  reduced to file basenames before publishing.
 
 ## Verification
 
 - Focused reporting/pipeline tests passed.
 - Full test suite passed with 72 tests.
 - Compile check passed for pipeline, tests, CLI, and GUI modules.
+- Removed the first auto-push smoke report after it exposed a path-like file
+  component name; future reports use sanitized component names.
 
 ## Notes
 

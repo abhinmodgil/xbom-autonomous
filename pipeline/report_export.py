@@ -172,10 +172,13 @@ def _vulnerability_table(vulnerabilities: list[dict[str, str]]) -> list[str]:
 
 def _top_components(components: list[dict[str, Any]], limit: int = 25) -> list[dict[str, str]]:
     rows = []
-    for component in sorted(components, key=lambda item: (str(item.get("name", "")).lower(), str(item.get("version", ""))))[:limit]:
+    for component in sorted(
+        components,
+        key=lambda item: (_safe_component_name(str(item.get("name", ""))).lower(), str(item.get("version", ""))),
+    )[:limit]:
         rows.append(
             {
-                "name": str(component.get("name") or "unknown"),
+                "name": _safe_component_name(str(component.get("name") or "unknown")),
                 "version": str(component.get("version") or ""),
                 "purl": str(component.get("purl") or ""),
             }
@@ -217,6 +220,12 @@ def _affected_ref(vulnerability: dict[str, Any]) -> str:
         if isinstance(affect, dict) and affect.get("ref"):
             return str(affect["ref"])
     return ""
+
+
+def _safe_component_name(value: str) -> str:
+    if "/" in value or "\\" in value:
+        return Path(value).name or "file"
+    return value
 
 
 def _push_report_files(paths: list[Path]) -> tuple[bool, str]:

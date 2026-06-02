@@ -130,7 +130,8 @@ def test_scan_report_export_writes_markdown_and_summary(tmp_path, monkeypatch) -
         "bomFormat": "CycloneDX",
         "specVersion": "1.6",
         "components": [
-            {"type": "library", "name": "demo", "version": "1.0.0", "purl": "pkg:npm/demo@1.0.0"}
+            {"type": "library", "name": "demo", "version": "1.0.0", "purl": "pkg:npm/demo@1.0.0"},
+            {"type": "file", "name": "/private/path/to/requirements.txt"},
         ],
         "vulnerabilities": [
             {
@@ -154,7 +155,9 @@ def test_scan_report_export_writes_markdown_and_summary(tmp_path, monkeypatch) -
     assert result.summary_path.exists()
     summary = json.loads(result.summary_path.read_text(encoding="utf-8"))
     assert summary["target"] == "demo-project"
-    assert summary["component_count"] == 1
+    assert summary["component_count"] == 2
+    assert summary["top_components"][0]["name"] == "demo"
+    assert summary["top_components"][1]["name"] == "requirements.txt"
     assert summary["vulnerability_count"] == 1
     assert summary["severity_counts"]["high"] == 1
     assert result.pushed is False
