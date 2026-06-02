@@ -1,0 +1,30 @@
+{
+  "bom_format": "CycloneDX",
+  "component_count": 3,
+  "generated_at": "2026-06-02T12:20:40Z",
+  "severity_counts": {},
+  "source_counts": {},
+  "spec_version": "1.6",
+  "target": "sample-python",
+  "top_components": [
+    {
+      "name": "click",
+      "purl": "pkg:pypi/click@8.1.8",
+      "version": "8.1.8"
+    },
+    {
+      "name": "requests",
+      "purl": "pkg:pypi/requests@2.32.3",
+      "version": "2.32.3"
+    },
+    {
+      "name": "requirements.txt",
+      "purl": "",
+      "version": ""
+    }
+  ],
+  "top_vulnerabilities": [],
+  "trace_id": "ae1f3fa7-4152-4e67-82de-5e996c6225d0",
+  "vulnerability_count": 0,
+  "xbom_output": "report_autopush_sample_clean_20260602.cdx.json"
+}
